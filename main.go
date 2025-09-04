@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/Shubhacker/BeBillionaire/apis"
 	"github.com/Shubhacker/BeBillionaire/database"
-	"github.com/gorilla/mux"
 	"github.com/joho/godotenv"
 )
 
@@ -19,7 +19,7 @@ func main() {
 		fmt.Println(err.Error(), "<- error env file load")
 	}
 	database.ConnectDB()
-	r := mux.NewRouter()
+	r := apis.APIS()
 	port := os.Getenv("PORT")
 
 	l1 := "Server running on port : " + port
